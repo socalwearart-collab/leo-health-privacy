@@ -1,95 +1,391 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — Leo Health</title>
+  <meta name="description" content="Leo Health Privacy Policy — English and Sinhala. Local-first personal health logging; data stays on your device." />
+  <link rel="canonical" href="https://socalwearart-collab.github.io/leo-health-privacy/" />
   <style>
     :root { color-scheme: light dark; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.55; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; color: #111; background: #fff; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Iskoola Pota", sans-serif;
+      line-height: 1.6;
+      max-width: 44rem;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      color: #111;
+      background: #fff;
+    }
     @media (prefers-color-scheme: dark) {
       body { color: #eee; background: #121212; }
       th, td { border-color: #444; }
       th { background: rgba(255,255,255,0.08); }
-      .meta { color: #aaa; }
+      .meta, .lang-bar { color: #aaa; }
       .note { background: rgba(255,255,255,0.08); }
       a { color: #8ab4f8; }
+      .lang-btn { border-color: #555; color: #eee; background: transparent; }
+      .lang-btn.active { background: #2a5a9e; border-color: #2a5a9e; color: #fff; }
+      .si { font-size: 1.02rem; line-height: 1.75; }
     }
     h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
     h2 { font-size: 1.15rem; margin-top: 1.75rem; }
-    .meta { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .meta { color: #555; font-size: 0.95rem; margin-bottom: 1.25rem; }
     table { border-collapse: collapse; width: 100%; margin: 0.75rem 0 1rem; font-size: 0.95rem; }
     th, td { border: 1px solid #ccc; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
     th { background: rgba(0,0,0,0.05); }
     .note { background: rgba(0,0,0,0.05); padding: 0.75rem 1rem; border-radius: 8px; }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 1rem 0 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(127,127,127,0.35);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid #ccc;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #f4f4f4;
+      color: #111;
+    }
+    .lang-btn.active {
+      background: #1a56a0;
+      border-color: #1a56a0;
+      color: #fff;
+      font-weight: 600;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .si { line-height: 1.75; }
+    .si h1, .si h2 { font-weight: 700; }
+    code { font-size: 0.9em; }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — Leo Health</h1>
-  <p class="meta"><strong>Last updated:</strong> 20 July 2026<br />
-  <strong>App:</strong> Leo Health (Android package <code>com.socalwearart.leohealth</code>)<br />
-  <strong>Contact:</strong> <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a></p>
+  <div class="lang-bar" role="navigation" aria-label="Language">
+    <span>Language / භාෂාව:</span>
+    <button type="button" class="lang-btn active" id="btn-en" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" class="lang-btn" id="btn-si" data-lang="si" aria-pressed="false">සිංහල</button>
+  </div>
 
-  <h2>1. Summary</h2>
-  <p>Leo Health is a <strong>local-first</strong> personal health documentation app. Health-related content you enter is stored <strong>on your device</strong>. The developer does <strong>not</strong> operate a cloud account system for your health logs in the current version, and does <strong>not</strong> sell your health data.</p>
+  <!-- ===================== ENGLISH ===================== -->
+  <div id="panel-en" class="panel active" lang="en">
+    <h1>Privacy Policy — Leo Health</h1>
+    <p class="meta">
+      <strong>Last updated:</strong> 28 July 2026<br />
+      <strong>App:</strong> Leo Health (Android package <code>com.socalwearart.leohealth</code>)<br />
+      <strong>Contact:</strong> <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a><br />
+      <strong>Website:</strong> <a href="https://socalwearart-collab.github.io/leo-health/">Leo Health</a>
+    </p>
 
-  <h2>2. Information the App stores on your device</h2>
-  <table>
-    <thead><tr><th>Category</th><th>Examples</th></tr></thead>
-    <tbody>
-      <tr><td>Health information</td><td>Blood pressure and blood sugar readings, freeform health notes, medical conditions you enter</td></tr>
-      <tr><td>Personal details (Health Profile)</td><td>Name, date of birth, gender, city, height, weight, conditions</td></tr>
-      <tr><td>Media you attach</td><td>Photos, PDF documents, voice notes associated with your logs</td></tr>
-      <tr><td>App preferences</td><td>Theme (light/dark), App Lock on/off</td></tr>
-    </tbody>
-  </table>
-  <p>This information is stored using on-device mechanisms (for example SQLite and SharedPreferences) and local files.</p>
+    <h2>1. Summary</h2>
+    <p>Leo Health is a <strong>local-first</strong> personal health documentation app. Health-related content you enter is stored <strong>on your device</strong>. The developer does <strong>not</strong> operate a cloud account system for your health logs in the current version, does <strong>not</strong> sell your health data, and does <strong>not</strong> maintain a central Leo Health database of your health records that could be breached on our servers.</p>
 
-  <h2>3. Information we do not collect via a Leo Health backend</h2>
-  <ul>
-    <li>There is <strong>no Leo Health user account</strong> (no sign-up / password with us).</li>
-    <li>Health logs and Health Profile data are <strong>not uploaded</strong> to a Leo Health server by the App for storage or sync.</li>
-    <li>We do <strong>not</strong> sell personal or health data to third parties.</li>
-  </ul>
+    <h2>2. Information the App stores on your device</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Health information</td><td>Blood pressure and blood sugar readings, freeform health notes, medical conditions you enter</td></tr>
+        <tr><td>Personal details (Health Profile)</td><td>Name, date of birth, gender, city, height, weight, conditions</td></tr>
+        <tr><td>Media you attach</td><td>Photos, PDF documents, voice notes associated with your logs</td></tr>
+        <tr><td>App preferences</td><td>Theme (light/dark), App Lock on/off</td></tr>
+      </tbody>
+    </table>
+    <p>This information is stored using on-device mechanisms (for example SQLite and SharedPreferences) and local files.</p>
 
-  <h2>4. Permissions</h2>
-  <table>
-    <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td>Camera</td><td>Capture photos for health log entries</td></tr>
-      <tr><td>Microphone</td><td>Record voice notes</td></tr>
-      <tr><td>Photos / media (as applicable)</td><td>Attach existing images or documents to logs</td></tr>
-      <tr><td>Biometric / device credentials</td><td>Optional App Lock (unlock with your phone’s screen lock)</td></tr>
-    </tbody>
-  </table>
-  <p>You can deny permissions; related features may then be unavailable.</p>
+    <h2>3. Information we do not collect via a Leo Health backend</h2>
+    <ul>
+      <li>There is <strong>no Leo Health user account</strong> (no sign-up / password with us).</li>
+      <li>Health logs and Health Profile data are <strong>not uploaded</strong> to a Leo Health server by the App for storage or sync.</li>
+      <li>We do <strong>not</strong> sell personal or health data to third parties.</li>
+      <li>Because we do <strong>not</strong> host your health logs, there is <strong>no Leo-operated cloud health database</strong> subject to a server-side data breach of those records. (Your device, backups you enable, or exports you make yourself remain under your control.)</li>
+    </ul>
 
-  <h2>5. Network use</h2>
-  <p>The App declares network access. Limited network activity may occur for non-health purposes (for example loading fonts or reading a file from a URL you provide). <strong>Your health logs and Health Profile are designed to remain on device</strong> and are not used to create a cloud health record with us in this version.</p>
-  <p>If a future version adds cloud backup, accounts, or analytics, this policy will be updated before that behavior ships.</p>
+    <h2>4. Permissions</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Camera</td><td>Capture photos for health log entries</td></tr>
+        <tr><td>Microphone</td><td>Record voice notes</td></tr>
+        <tr><td>Photos / media (as applicable)</td><td>Attach existing images or documents to logs</td></tr>
+        <tr><td>Biometric / device credentials</td><td>Optional App Lock (unlock with your phone’s screen lock)</td></tr>
+      </tbody>
+    </table>
+    <p>You can deny permissions; related features may then be unavailable.</p>
 
-  <h2>6. App Lock and security</h2>
-  <p>If you enable <strong>App Lock</strong>, the App uses your device’s existing unlock method (fingerprint, face, pattern, or device PIN/password). Biometric templates stay under the control of the operating system; Leo Health does not receive your fingerprint or face data.</p>
-  <p>We recommend keeping your device locked and updated. Device-level encryption (when enabled on your phone) protects stored data at rest with the OS.</p>
+    <h2>5. Network use</h2>
+    <p>The App declares network access. Limited network activity may occur for non-health purposes (for example loading fonts or reading a file from a URL you provide). <strong>Your health logs and Health Profile are designed to remain on device</strong> and are not used to create a cloud health record with us in this version.</p>
+    <p>If a future version adds cloud backup, accounts, or analytics, this policy will be updated before that behavior ships.</p>
 
-  <h2>7. Data retention and deletion</h2>
-  <ul>
-    <li>Data remains on your device until you delete it in the App (for example individual chats/entries) or uninstall the App.</li>
-    <li><strong>Uninstalling Leo Health removes the App’s local data</strong> from that device (subject to normal Android behavior and any backups you made yourself).</li>
-    <li>There is no separate cloud copy held by Leo Health to delete for the current version.</li>
-  </ul>
+    <h2>6. App Lock and security</h2>
+    <p>If you enable <strong>App Lock</strong>, the App uses your device’s existing unlock method (fingerprint, face, pattern, or device PIN/password). Biometric templates stay under the control of the operating system; Leo Health does not receive your fingerprint or face data.</p>
+    <p>We recommend keeping your device locked and updated. Device-level encryption (when enabled on your phone) protects stored data at rest with the OS.</p>
 
-  <h2>8. Children</h2>
-  <p>The App is not directed at children under 13 (or the minimum age required in your country). Do not use the App to store another person’s data without appropriate rights and consent.</p>
+    <h2>7. Data retention and deletion</h2>
+    <ul>
+      <li>Data remains on your device until you delete it in the App (for example individual chats/entries) or uninstall the App.</li>
+      <li><strong>Uninstalling Leo Health removes the App’s local data</strong> from that device (subject to normal Android behavior and any backups you made yourself).</li>
+      <li>There is no separate cloud copy held by Leo Health to delete for the current version.</li>
+    </ul>
 
-  <h2>9. Medical disclaimer</h2>
-  <p class="note"><strong>Leo Health is not a medical device</strong> and is <strong>not intended to diagnose, treat, cure, or prevent any disease</strong>. Content you record is for personal documentation (for example notes for a doctor visit). Always seek professional medical advice for health decisions.</p>
+    <h2>8. Children</h2>
+    <p>The App is not directed at children under 13 (or the minimum age required in your country). Do not use the App to store another person’s data without appropriate rights and consent.</p>
 
-  <h2>10. Changes</h2>
-  <p>We may update this Privacy Policy. The “Last updated” date will change when we do. Continued use of the App after changes means you accept the updated policy.</p>
+    <h2>9. Medical disclaimer</h2>
+    <p class="note"><strong>Leo Health is not a medical device</strong> and is <strong>not intended to diagnose, treat, cure, or prevent any disease</strong>. Content you record is for personal documentation (for example notes for a doctor visit). Always seek professional medical advice for health decisions.</p>
 
-  <h2>11. Contact</h2>
-  <p>Questions about this policy or privacy:<br />
-  Email: <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a></p>
+    <h2>10. Health data laws, benchmarks, and how Leo Health is designed</h2>
+    <p>Personal health information is treated as highly sensitive under many laws and industry benchmarks. We designed Leo Health as a <strong>local-first personal log</strong>, not as a hospital system or insurance platform. Below is a plain-language assessment of major frameworks against the <strong>current</strong> App structure. This is <strong>not legal advice</strong> and is <strong>not a formal certification</strong>.</p>
+
+    <h3>10.1 What we reviewed</h3>
+    <table>
+      <thead><tr><th>Framework / benchmark</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HIPAA</strong> (United States)</td><td>Protects PHI held by covered entities (health plans, certain providers, clearinghouses) and their business associates</td></tr>
+        <tr><td><strong>FTC Health Breach Notification Rule</strong> (United States)</td><td>Breach notice duties for certain personal health record (PHR) vendors that hold identifiable health information</td></tr>
+        <tr><td><strong>GDPR / UK GDPR</strong> (EU / UK)</td><td>Health data is a “special category”; strict conditions for processing; data minimisation and transparency</td></tr>
+        <tr><td><strong>Sri Lanka PDPA</strong> (Act No. 9 of 2022)</td><td>Comprehensive data protection; health data is a special category of personal data</td></tr>
+        <tr><td><strong>India DPDP Act, 2023</strong></td><td>Digital personal data; notice, purpose, and rights for data principals</td></tr>
+        <tr><td><strong>Google Play User Data &amp; health policies</strong></td><td>Accurate privacy policy, Data safety disclosures, transparent use of sensitive data</td></tr>
+        <tr><td><strong>Security design practices</strong></td><td>Minimisation, purpose limitation, on-device storage, optional lock, no sale of health data</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.2 Assessment of the current App structure</h3>
+    <table>
+      <thead><tr><th>Framework</th><th>Does current structure violate it?</th><th>Plain explanation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>HIPAA</strong></td>
+          <td><strong>No</strong></td>
+          <td>HIPAA generally applies to covered entities and business associates—not a consumer app that only stores your own notes on your phone and does not act for a clinic or insurer. We do <strong>not</strong> claim “HIPAA certified.”</td>
+        </tr>
+        <tr>
+          <td><strong>FTC PHR (vendor-hosted)</strong></td>
+          <td><strong>No material Leo-hosted PHR</strong></td>
+          <td>We do not run a cloud database of your health logs. Device loss, your own backups, or data you share are outside a Leo server breach.</td>
+        </tr>
+        <tr>
+          <td><strong>GDPR / UK GDPR</strong></td>
+          <td><strong>No structural conflict</strong> with local-first design for health content we never receive</td>
+          <td>Health notes on your phone are still sensitive. We do not upload them to Leo. Not a formal certification.</td>
+        </tr>
+        <tr>
+          <td><strong>Sri Lanka PDPA</strong></td>
+          <td><strong>No structural conflict</strong> with local-first storage and transparent policy</td>
+          <td>Health data is a special category under the PDPA when processed. Keeping logs on-device and not selling them supports minimisation and purpose limitation. Not a formal certification.</td>
+        </tr>
+        <tr>
+          <td><strong>India DPDP</strong></td>
+          <td><strong>Aligned</strong> for current local-only design</td>
+          <td>Cloud accounts or cross-border processing would require updated notices.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Play policies</strong></td>
+          <td><strong>Aligned when</strong> this policy and Data safety stay accurate</td>
+          <td>In-app Privacy Policy (English &amp; Sinhala) supports transparency.</td>
+        </tr>
+        <tr>
+          <td><strong>Medical device rules</strong></td>
+          <td><strong>Aligned</strong> while the App remains personal documentation only</td>
+          <td>We do not market Leo Health as diagnosing or treating disease.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Bottom line:</strong> For the <strong>current</strong> local-first product, Leo Health’s architecture and this policy <strong>do not conflict</strong> with the core applicability of HIPAA as a typical consumer app outside covered-entity/business-associate roles, and they are <strong>consistent with data-minimisation and purpose-limitation principles</strong> common to GDPR, Sri Lanka’s PDPA, and similar regimes—because your health documentation is not uploaded to, sold by, or stored in a Leo Health cloud health database. We will revise this section before shipping accounts, cloud backup, health analytics, or provider integrations.</p>
+
+    <h2>11. No developer-side health-data breach surface (current version)</h2>
+    <ul>
+      <li>There is <strong>no ongoing Leo Health server-side processing of your health records</strong> to leak from our systems.</li>
+      <li>We are <strong>not aware of any Leo Health backend data breach</strong> involving user health logs, as we do not hold those logs.</li>
+      <li>Latest web policy: <a href="https://socalwearart-collab.github.io/leo-health-privacy/">https://socalwearart-collab.github.io/leo-health-privacy/</a></li>
+    </ul>
+    <p>You should still protect your phone (screen lock, OS updates) and be careful with exports, screenshots, and shared devices.</p>
+
+    <h2>12. Changes</h2>
+    <p>We may update this Privacy Policy. The “Last updated” date will change when we do. Continued use of the App after changes means you accept the updated policy.</p>
+
+    <h2>13. Contact</h2>
+    <p>Questions about this policy or privacy:<br />
+    Email: <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a></p>
+  </div>
+
+  <!-- ===================== SINHALA (professional, meaning-led) ===================== -->
+  <div id="panel-si" class="panel si" lang="si">
+    <h1>රහස්‍යතා ප්‍රතිපත්තිය — Leo Health</h1>
+    <p class="meta">
+      <strong>අවසන් යාවත්කාලීනය:</strong> 2026 ජූලි 28<br />
+      <strong>යෙදුම:</strong> Leo Health (Android package <code>com.socalwearart.leohealth</code>)<br />
+      <strong>සම්බන්ධතාව:</strong> <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a><br />
+      <strong>වෙබ් අඩවිය:</strong> <a href="https://socalwearart-collab.github.io/leo-health/">Leo Health</a>
+    </p>
+
+    <h2>1. සාරාංශය</h2>
+    <p>Leo Health යනු ඔබේ <strong>උපාංගය තුළම</strong> සෞඛ්‍ය වාර්තා තබා ගැනීමට නිර්මාණය කළ <strong>දේශීය-ප්‍රධාන (local-first)</strong> පුද්ගලික සෞඛ්‍ය ලේඛන යෙදුමකි. ඔබ ඇතුළත් කරන සෞඛ්‍ය තොරතුරු <strong>ඔබේ දුරකථනයේ හෝ උපාංගයේ</strong> ගබඩා වේ. වර්තමාන අනුවාදයේදී, සංවර්ධකයා ඔබේ සෞඛ්‍ය ලොග් සඳහා වලාකුළු ගිණුම් පද්ධතියක් පවත්වා නොගනී; සෞඛ්‍ය දත්ත <strong>විකුණන්නේ නැත</strong>; තවද අපගේ සර්වර් මත ඔබේ සෞඛ්‍ය වාර්තා මධ්‍යගතව තබා ගන්නා දත්ත ගබඩාවක් නොමැති බැවින්, එවැනි මධ්‍යගත ගබඩාවකින් දත්ත කාන්දුවීමකට ලක් වීමේ අවදානමක් නොමැත.</p>
+
+    <h2>2. යෙදුම ඔබේ උපාංගයේ තබා ගන්නා තොරතුරු</h2>
+    <table>
+      <thead><tr><th>වර්ගය</th><th>උදාහරණ</th></tr></thead>
+      <tbody>
+        <tr><td>සෞඛ්‍ය තොරතුරු</td><td>රුධිර පීඩනය සහ රුධිර සීනි මිනුම්, නිදහස් සටහන්, ඔබ සඳහන් කරන වෛද්‍ය තත්ත්වයන්</td></tr>
+        <tr><td>පුද්ගලික විස්තර (Health Profile)</td><td>නම, උපන් දිනය, ස්ත්‍රී/පුරුෂ භාවය, නගරය, උස, බර, තත්ත්වයන්</td></tr>
+        <tr><td>ඔබ ඇමිණු මාධ්‍ය</td><td>ඡායාරූප, PDF ලේඛන, හඬ සටහන්</td></tr>
+        <tr><td>යෙදුම් මනාපයන්</td><td>තේමාව (ආලෝක/අඳුරු), App Lock සක්‍රිය/අක්‍රිය</td></tr>
+      </tbody>
+    </table>
+    <p>මෙම තොරතුරු උපාංගය තුළ (උදාහරණයක් ලෙස SQLite, SharedPreferences සහ දේශීය ගොනු) ආරක්ෂිතව තබා ගනී.</p>
+
+    <h2>3. Leo Health පසුබිම් පද්ධතිය හරහා අප රැස් නොකරන දේ</h2>
+    <ul>
+      <li>Leo Health <strong>පරිශීලක ගිණුමක්</strong> (අප සමඟ ලියාපදිංචිය / මුරපදය) <strong>නැත</strong>.</li>
+      <li>සෞඛ්‍ය ලොග් සහ Health Profile දත්ත ගබඩා කිරීමට හෝ සමමුහුර්ත කිරීමට Leo Health සර්වරයකට <strong>උඩුගත නොවේ</strong>.</li>
+      <li>පුද්ගලික හෝ සෞඛ්‍ය දත්ත තෙවන පාර්ශ්වයන්ට <strong>විකුණන්නේ නැත</strong>.</li>
+      <li>ඔබේ සෞඛ්‍ය ලොග් අප විසින් සත්කාරකත්වය නොදක්වන බැවින්, එම වාර්තා සඳහා <strong>Leo මෙහෙයවන වලාකුළු සෞඛ්‍ය දත්ත ගබඩාවක්</strong> නොමැත. (ඔබේ උපාංගය, ඔබ සක්‍රිය කරන උපස්ථ, හෝ ඔබම බෙදා ගන්නා දත්ත ඔබේ පාලනය යටතේ පවතී.)</li>
+    </ul>
+
+    <h2>4. අවසර (Permissions)</h2>
+    <table>
+      <thead><tr><th>අවසරය</th><th>අරමුණ</th></tr></thead>
+      <tbody>
+        <tr><td>කැමරාව</td><td>සෞඛ්‍ය සටහන් සඳහා ඡායාරූප ගැනීම</td></tr>
+        <tr><td>මයික්‍රෆෝනය</td><td>හඬ සටහන් පටිගත කිරීම</td></tr>
+        <tr><td>ඡායාරූප / මාධ්‍ය</td><td>පවතින රූප හෝ ලේඛන ඇමිණීම</td></tr>
+        <tr><td>ජෛවමිතික / උපාංග අගුල</td><td>විකල්ප App Lock (දුරකථනයේ තිර අගුලෙන් විවෘත කිරීම)</td></tr>
+      </tbody>
+    </table>
+    <p>අවසර ප්‍රතික්ෂේප කළහොත්, අදාළ විශේෂාංග භාවිතයට නොලැබෙනු ඇත.</p>
+
+    <h2>5. ජාල භාවිතය</h2>
+    <p>යෙදුමට ජාල ප්‍රවේශය ප්‍රකාශ කර ඇත. සෞඛ්‍ය නොවන කාර්යයන් සඳහා (උදාහරණයක් ලෙස අකුරු පූරණය හෝ ඔබ සපයන URL එකකින් ගොනුවක් කියවීම) සීමිත ජාල ක්‍රියාකාරකම් සිදු විය හැක. <strong>ඔබේ සෞඛ්‍ය ලොග් සහ Health Profile උපාංගය තුළම තබා ගැනීමට නිර්මාණය කර ඇත</strong>; මෙම අනුවාදයේදී අප සමඟ වලාකුළු සෞඛ්‍ය වාර්තාවක් නිර්මාණය නොකෙරේ.</p>
+    <p>අනාගතයේ වලාකුළු උපස්ථ, ගිණුම් හෝ විශ්ලේෂණ එකතු කළහොත්, එම හැසිරීම නිකුත් කිරීමට පෙර මෙම ප්‍රතිපත්තිය යාවත්කාලීන කෙරේ.</p>
+
+    <h2>6. App Lock සහ ආරක්ෂාව</h2>
+    <p><strong>App Lock</strong> සක්‍රිය කළහොත්, යෙදුම ඔබේ දුරකථනයේ පවතින විවෘත කිරීමේ ක්‍රමය (ඇඟිලි සලකුණ, මුහුණ, රටාව හෝ PIN/මුරපදය) භාවිතා කරයි. ජෛවමිතික ආකෘති මෙහෙයුම් පද්ධතියේ පාලනය යටතේ පවතී; Leo Health ට ඔබේ ඇඟිලි සලකුණ හෝ මුහුණු දත්ත නොලැබේ.</p>
+    <p>උපාංගය අගුලු දමා තබා යාවත්කාලීන කර තබන ලෙස නිර්දේශ කරමු. දුරකථනයේ සක්‍රිය කර ඇති උපාංග-මට්ටමේ සංකේතනය, ගබඩා වන දත්ත ආරක්ෂා කිරීමට උපකාරී වේ.</p>
+
+    <h2>7. දත්ත රඳවා තබා ගැනීම සහ මකා දැමීම</h2>
+    <ul>
+      <li>යෙදුම තුළ ඔබ මකන තුරු හෝ යෙදුම ඉවත් කරන තුරු දත්ත උපාංගයේ පවතී.</li>
+      <li><strong>Leo Health ඉවත් කිරීමෙන්</strong> එම උපාංගයේ යෙදුමේ දේශීය දත්ත ඉවත් වේ (සාමාන්‍ය Android හැසිරීම සහ ඔබ සෑදූ උපස්ථවලට යටත්ව).</li>
+      <li>වර්තමාන අනුවාදය සඳහා Leo Health විසින් තබා ගන්නා වෙනම වලාකුළු පිටපතක් නොමැත.</li>
+    </ul>
+
+    <h2>8. ළමුන්</h2>
+    <p>මෙම යෙදුම අවුරුදු 13ට අඩු (හෝ ඔබේ රටේ අවම වයස) ළමුන් වෙත යොමු නොවේ. අදාළ අයිතිවාසිකම් සහ අනුමැතිය නොමැතිව වෙනත් අයෙකුගේ දත්ත ගබඩා නොකරන්න.</p>
+
+    <h2>9. වෛද්‍ය අස්වීමේ ප්‍රකාශය</h2>
+    <p class="note"><strong>Leo Health වෛද්‍ය උපකරණයක් නොවේ</strong>. ඕනෑම රෝගයක් <strong>හඳුනා ගැනීමට, ප්‍රතිකාර කිරීමට, සුව කිරීමට හෝ වැළැක්වීමට</strong> අදහස් නොකෙරේ. ඔබ සටහන් කරන අන්තර්ගතය පුද්ගලික ලේඛනකරණය සඳහාය (උදාහරණයක් ලෙස වෛද්‍ය හමුවකට පෙර සටහන්). සෞඛ්‍ය තීරණ සඳහා සැමවිටම වෘත්තීය වෛද්‍ය උපදෙස් ලබා ගන්න.</p>
+
+    <h2>10. සෞඛ්‍ය දත්ත පිළිබඳ නීති, මිනුම් හා ප්‍රමිතීන් — Leo Health හි ප්‍රවේශය</h2>
+    <p>පුද්ගලික සෞඛ්‍ය තොරතුරු බොහෝ නීතිමය රාමු සහ කර්මාන්ත ප්‍රමිතීන් යටතේ ඉහළ සංවේදී ලෙස සැලකේ. Leo Health රෝහල් හෝ රක්ෂණ පද්ධතියක් ලෙස නොව, <strong>උපාංගය තුළම පවතින පුද්ගලික සටහන් පද්ධතියක්</strong> ලෙස නිර්මාණය කර ඇත. පහත දැක්වෙන්නේ <strong>වර්තමාන</strong> යෙදුම් ව්‍යුහයට එරෙහිව ප්‍රධාන රාමු පිළිබඳ සරල තක්සේරුවකි. මෙය <strong>නීතිමය උපදෙස් නොවේ</strong> සහ <strong>නිල සහතිකයක් නොවේ</strong>.</p>
+
+    <h3>10.1 අප සමාලෝචනය කළ රාමු</h3>
+    <table>
+      <thead><tr><th>රාමුව / ප්‍රමිතිය</th><th>අවධානය</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HIPAA</strong> (ඇමරිකා එක්සත් ජනපදය)</td><td>සෞඛ්‍ය සැලසුම්, ඇතැම් සේවා සපයන්නන් සහ ඔවුන්ගේ ව්‍යාපාර සහකරුවන් සතු ආරක්ෂිත සෞඛ්‍ය තොරතුරු (PHI)</td></tr>
+        <tr><td><strong>FTC Health Breach Notification Rule</strong></td><td>හඳුනාගත හැකි සෞඛ්‍ය තොරතුරු තබා ගන්නා ඇතැම් පුද්ගලික සෞඛ්‍ය වාර්තා (PHR) සේවා සපයන්නන් සඳහා දත්ත කඩකිරීම් දැනුම්දීම</td></tr>
+        <tr><td><strong>GDPR / UK GDPR</strong></td><td>සෞඛ්‍ය දත්ත “විශේෂ කාණ්ඩයක්”; සැකසීමට දැඩි කොන්දේසි; දත්ත අවම කිරීම සහ විනිවිදභාවය</td></tr>
+        <tr><td><strong>ශ්‍රී ලංකා PDPA</strong> (පුද්ගලික දත්ත ආරක්ෂණ පනත අංක 9 දරණ 2022)</td><td>සම්පූර්ණ දත්ත ආරක්ෂණ රාමුව; සෞඛ්‍ය දත්ත විශේෂ කාණ්ඩයකි</td></tr>
+        <tr><td><strong>ඉන්දියාව DPDP Act, 2023</strong></td><td>ඩිජිටල් පුද්ගලික දත්ත; දැනුම්දීම, අරමුණ සහ අයිතිවාසිකම්</td></tr>
+        <tr><td><strong>Google Play පරිශීලක දත්ත ප්‍රතිපත්ති</strong></td><td>නිවැරදි රහස්‍යතා ප්‍රතිපත්තිය, Data safety ප්‍රකාශ, සංවේදී දත්ත පිළිබඳ විනිවිදභාවය</td></tr>
+        <tr><td><strong>ආරක්ෂක නිර්මාණ ප්‍රතිපත්ති</strong></td><td>දත්ත අවම කිරීම, අරමුණ සීමා කිරීම, උපාංගයේ ගබඩාව, විකල්ප අගුල, සෞඛ්‍ය දත්ත නොවිකිණීම</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.2 වර්තමාන යෙදුම් ව්‍යුහය පිළිබඳ තක්සේරුව</h3>
+    <table>
+      <thead><tr><th>රාමුව</th><th>වර්තමාන ව්‍යුහය උල්ලංඝනය කරයිද?</th><th>සරල පැහැදිලි කිරීම</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>HIPAA</strong></td>
+          <td><strong>නැත</strong></td>
+          <td>HIPAA සාමාන්‍යයෙන් අදාළ වන්නේ ආවරණය වන ආයතන සහ ව්‍යාපාර සහකරුවන්ටය. ඔබේම සටහන් දුරකථනයේ පමණක් තබා ගන්නා පාරිභෝගික යෙදුමකට සාමාන්‍යයෙන් අදාළ නොවේ. අප “HIPAA certified” යැයි ප්‍රකාශ නොකරමු.</td>
+        </tr>
+        <tr>
+          <td><strong>FTC PHR</strong></td>
+          <td><strong>Leo විසින් සත්කාරකත්වය දක්වන PHR ගබඩාවක් නැත</strong></td>
+          <td>ඔබේ සෞඛ්‍ය ලොග් සඳහා වලාකුළු දත්ත ගබඩාවක් අප පවත්වා නොගනිමු.</td>
+        </tr>
+        <tr>
+          <td><strong>GDPR / UK GDPR</strong></td>
+          <td><strong>ව්‍යුහාත්මක ගැටුමක් නැත</strong> (අපට නොලැබෙන සෞඛ්‍ය අන්තර්ගතය සඳහා local-first නිර්මාණය)</td>
+          <td>ඔබේ දුරකථනයේ සෞඛ්‍ය සටහන් තවමත් සංවේදීය. අප ඒවා Leo වෙත උඩුගත නොකරමු. නිල සහතිකයක් නොවේ.</td>
+        </tr>
+        <tr>
+          <td><strong>ශ්‍රී ලංකා PDPA</strong></td>
+          <td><strong>ව්‍යුහාත්මක ගැටුමක් නැත</strong></td>
+          <td>PDPA යටතේ සෞඛ්‍ය දත්ත විශේෂ කාණ්ඩයකි. ලොග් උපාංගයේ තබා නොවිකිණීම දත්ත අවම කිරීමට සහ අරමුණ සීමා කිරීමට උපකාරී වේ. නිල සහතිකයක් නොවේ.</td>
+        </tr>
+        <tr>
+          <td><strong>ඉන්දියාව DPDP</strong></td>
+          <td><strong>ගැළපේ</strong> (වර්තමාන දේශීය-පමණක් නිර්මාණය)</td>
+          <td>වලාකුළු ගිණුම් හෝ දේශසීමා හරහා සැකසීම සඳහා යාවත්කාලීන දැනුම්දීම් අවශ්‍ය වේ.</td>
+        </tr>
+        <tr>
+          <td><strong>Google Play</strong></td>
+          <td><strong>ගැළපේ</strong> — මෙම ප්‍රතිපත්තිය සහ Data safety නිවැරදිව තබා ගත් විට</td>
+          <td>යෙදුම තුළ ඉංග්‍රීසි හා සිංහල රහස්‍යතා ප්‍රතිපත්තිය විනිවිදභාවයට උපකාරී වේ.</td>
+        </tr>
+        <tr>
+          <td><strong>වෛද්‍ය උපකරණ නීති</strong></td>
+          <td><strong>ගැළපේ</strong> — යෙදුම පුද්ගලික ලේඛනකරණයට සීමා වන තාක්</td>
+          <td>රෝග හඳුනා ගැනීමට හෝ ප්‍රතිකාර කිරීමට Leo Health අලෙවි නොකරමු.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>අවසාන නිගමනය:</strong> <strong>වර්තමාන</strong> local-first නිෂ්පාදනය සඳහා, Leo Health හි ව්‍යුහය සහ මෙම ප්‍රතිපත්තිය, ආවරණය වන ආයතන/ව්‍යාපාර සහකරු භූමිකාවන්ට පිටින් පවතින සාමාන්‍ය පාරිභෝගික යෙදුමක් ලෙස HIPAA හි මූලික අදාළත්වය සමඟ <strong>ගැටුමකට පත් නොවේ</strong>. තවද GDPR, ශ්‍රී ලංකා PDPA සහ සමාන රාමුවල <strong>දත්ත අවම කිරීම</strong> හා <strong>අරමුණ සීමා කිරීම</strong> මූලධර්ම සමඟ <strong>ගැළපේ</strong> — මන්ද ඔබේ සෞඛ්‍ය ලේඛන Leo Health වලාකුළු සෞඛ්‍ය දත්ත ගබඩාවකට උඩුගත නොවන, විකුණන්නේ නැති, හෝ එහි ගබඩා නොවන බැවිනි. ගිණුම්, වලාකුළු උපස්ථ, සෞඛ්‍ය විශ්ලේෂණ හෝ සේවා සපයන්නන් සමඟ ඒකාබද්ධ කිරීම් නිකුත් කිරීමට පෙර මෙම කොටස යාවත්කාලීන කෙරේ.</p>
+
+    <h2>11. සංවර්ධක පැත්තේ සෞඛ්‍ය-දත්ත කඩකිරීම් මතුපිටක් නොමැත (වර්තමාන අනුවාදය)</h2>
+    <ul>
+      <li>ඔබේ සෞඛ්‍ය වාර්තා Leo Health සර්වර් මත අඛණ්ඩව සැකසෙන්නේ <strong>නැත</strong>.</li>
+      <li>අප එම ලොග් තබා නොගන්නා බැවින්, පරිශීලක සෞඛ්‍ය ලොග් සම්බන්ධ Leo Health පසුබිම් දත්ත කඩකිරීමක් පිළිබඳව අප <strong>දන්නේ නැත</strong> (එවැනි මධ්‍යගත ගබඩාවක් නොමැත).</li>
+      <li>නවතම වෙබ් ප්‍රතිපත්තිය: <a href="https://socalwearart-collab.github.io/leo-health-privacy/">https://socalwearart-collab.github.io/leo-health-privacy/</a></li>
+    </ul>
+    <p>එසේ වුවද ඔබේ දුරකථනය (තිර අගුල, මෘදුකාංග යාවත්කාලීන) ආරක්ෂා කර, අපනයන, තිර රූප සහ බෙදා ගත් උපාංග පිළිබඳව සැලකිලිමත් වන්න.</p>
+
+    <h2>12. වෙනස්කම්</h2>
+    <p>මෙම රහස්‍යතා ප්‍රතිපත්තිය යාවත්කාලීන කළ හැක. යාවත්කාලීන කළ විට “අවසන් යාවත්කාලීනය” දිනය වෙනස් වේ. වෙනස්කම්වලින් පසු යෙදුම දිගටම භාවිතා කිරීම යාවත්කාලීන ප්‍රතිපත්තිය පිළිගැනීමක් ලෙස සැලකේ.</p>
+
+    <h2>13. සම්බන්ධ වන්න</h2>
+    <p>මෙම ප්‍රතිපත්තිය හෝ රහස්‍යතාව පිළිබඳ ප්‍රශ්න:<br />
+    විද්‍යුත් තැපෑල: <a href="mailto:socalwearart@gmail.com">socalwearart@gmail.com</a></p>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var initial = (params.get('lang') || '').toLowerCase() === 'si' ? 'si' : 'en';
+      function setLang(lang) {
+        document.querySelectorAll('.panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'panel-' + lang);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          var on = b.getAttribute('data-lang') === lang;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        document.documentElement.lang = lang === 'si' ? 'si' : 'en';
+        try {
+          var url = new URL(window.location.href);
+          if (lang === 'en') url.searchParams.delete('lang');
+          else url.searchParams.set('lang', 'si');
+          window.history.replaceState({}, '', url);
+        } catch (e) {}
+      }
+      document.getElementById('btn-en').addEventListener('click', function () { setLang('en'); });
+      document.getElementById('btn-si').addEventListener('click', function () { setLang('si'); });
+      setLang(initial);
+    })();
+  </script>
 </body>
 </html>
